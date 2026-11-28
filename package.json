@@ -1,0 +1,26 @@
+{
+  "name": "versos-ia",
+  "version": "1.0.0",
+  "description": "Programa de consola que ambienta mundos imaginarios con versos narrados: recibe una situación, un mundo y 3 sentimientos, pide un verso literario a un modelo de lenguaje gratuito y lo convierte en audio con un modelo de texto a voz gratuito.",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "keywords": [
+    "ia",
+    "versos",
+    "poesia",
+    "voz",
+    "text-to-speech",
+    "mundos",
+    "imaginarios",
+    "nodejs",
+    "taller"
+  ],
+  "author": "Sofia",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "object-hash": "^3.0.0"
+  }
+}
