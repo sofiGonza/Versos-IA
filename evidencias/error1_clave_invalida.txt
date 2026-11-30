@@ -1,0 +1,5 @@
+npm notice run versos-ia@1.0.0 start
+npm notice run node src/index.js El sol devora un bosque de cristal Pyravalle, montañas de fuego eterno furia calma asombro
+Paso 1: mundo guardado en data/mundo_b09772dc.json
+Error: La API key no es válida. Revisa tu archivo .env.
+exit=1

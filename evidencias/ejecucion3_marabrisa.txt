@@ -1,0 +1,6 @@
+npm notice run versos-ia@1.0.0 start
+npm notice run node src/index.js Un faro solitario guarda ruinas hundidas Marabrisa, una ciudad de coral y sal asombro melancolía valentía
+Paso 1: mundo guardado en data/mundo_37aca36b.json
+Paso 2: el verso ya existía, no se llamó al modelo de texto.
+Paso 3: el audio ya existía, no se llamó al modelo de voz.
+Listo. Escucha la carpeta audios/

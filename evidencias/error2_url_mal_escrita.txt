@@ -1,0 +1,6 @@
+npm notice run versos-ia@1.0.0 start
+npm notice run node src/index.js La luna bebe el agua de las dunas Selenia, un desierto bajo tres lunas paz misterio alegría
+Paso 1: mundo guardado en data/mundo_7ca4a56c.json
+Paso 2: verso guardado en versos/mundo_7ca4a56c.txt
+Error: No se pudo conectar. Revisa tu internet o la URL.
+exit=1
