@@ -137,14 +137,42 @@ no gasta cuota.
 
 **Si usaste IA: ¿qué fue lo más difícil de pedirle y qué parte tuviste que
 corregir tú?**
-_(Completa esta respuesta después de trabajar con tu herramienta de IA:
-por ejemplo, pedirle que no usara librerías prohibidas, o corregir el recorte
-del verso o la validación RIFF.)_
+Lo más difícil fue pedirle el mensaje de sistema exacto del verso: que fuera
+poesía y no explicación, en el idioma de la voz, de máximo 180 caracteres y
+sin ningún símbolo que la voz leería en voz alta (markdown, comillas,
+corchetes, emojis). Las primeras versiones eran genéricas y las tuve que
+ajustar. También corrigí el historial de Git: el primer commit agrupaba todo
+el proyecto y lo rehíce en un commit por parte, como exige el taller. Lo más
+valioso fue verificar por mi cuenta cada artefacto (validaciones, marca RIFF,
+dry-run) en vez de confiar en lo que la IA decía que funcionaba.
 
 ## Experimento de npm publish (Parte 6)
 
-_(Completa con tus capturas: ejecuta `npm publish --dry-run` normal, luego
-renombra `.gitignore` a `.gitignore.off` y repítelo. Sin `.gitignore`, npm no
-sabe qué excluir y el paquete incluiría `.env` con tus claves reales —
-cualquiera que instale el paquete publicitado obtendría tus claves. Por eso
-es peligroso publicar sin revisar. Restaura el nombre después.)_
+Ejecuté `npm publish --dry-run` en dos ocasiones.
+
+**Con `.gitignore`** (8 archivos, 9.3 kB de paquete): solo aparecieron
+`.env.example`, `PROMPT.md`, `README.md`, `package.json` y los 4 de `src/`.
+El `.env`, `data/`, `versos/` y `audios/` no aparecieron, porque npm ignora
+lo que está en `.gitignore` cuando no existe un `.npmignore`.
+
+**Sin `.gitignore`** (lo renombré temporalmente a `.gitignore.off`): el
+paquete creció a 16 archivos y más de 1.1 MB, e incluyó:
+
+```
+835B    .env
+65B     .gitignore.off
+599.1kB audios/mundo_37aca36b.wav
+522.3kB audios/mundo_62ed257a.wav
+249B    data/mundo_37aca36b.json
+283B    data/mundo_62ed257a.json
+157B    versos/mundo_37aca36b.txt
+153B    versos/mundo_62ed257a.txt
+```
+
+**Qué pasó y por qué es peligroso:** sin `.gitignore`, npm no tiene ninguna
+lista de exclusión y empaqueta todo lo que encuentra, incluido el `.env` con
+mis claves reales (835 bytes). Si publicara de verdad, cualquiera que instale
+el paquete obtendría mis claves y podría gastar mi cuota o usar los servicios
+en mi nombre. Después restauré el nombre del archivo (`.gitignore.off` →
+`.gitignore`) y verifiqué con `git ls-files` que `.env` nunca estuvo
+versionado. Las capturas de ambos dry-run están en `evidencias/`.
